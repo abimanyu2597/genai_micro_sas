@@ -1,0 +1,4 @@
+'use client';
+import { CheckCircle2, CircleDotDashed } from 'lucide-react';
+export type TraceItem = { step: string; status?: string; detail: string; };
+export function Trace({ items }: { items: TraceItem[] }) { return <div className="neu rounded-[28px] p-5"><h3 className="font-semibold mb-4">Live Execution Trace</h3><div className="space-y-3">{items.length===0 && <p className="text-sm text-slate-500 dark:text-slate-400">Run a prompt to see planning, retrieval, tool use and final answer.</p>}{items.map((item,idx)=><div key={`${item.step}-${idx}`} className="flex gap-3 p-3 rounded-2xl neu-inset">{item.status==='done'?<CheckCircle2 className="text-emerald-500 mt-0.5" size={18}/>:<CircleDotDashed className="text-sky-500 mt-0.5" size={18}/>}<div><p className="text-sm font-semibold">{item.step}</p><p className="text-xs text-slate-500 dark:text-slate-400">{item.detail}</p></div></div>)}</div></div>; }
